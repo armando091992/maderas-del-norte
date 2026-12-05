@@ -102,6 +102,25 @@ $("#ma").innerHTML=b.data.length?b.data.map(x=>`<div class="mal ${x.nivel}">${es
 $("#mt").textContent="· actualizado "+new Date().toLocaleTimeString()}
 madera();setInterval(()=>{const s=$("#s3");if(s&&!s.hidden)madera()},5000);
 
+/* ---- Cámara del depósito (CAM-01 simulada → n8n analiza la imagen con Gemini) ---- */
+let CE="lleno",cBusy=0;const CHI=[],NV={lleno:"Lleno",medio:"Medio",vacio:"Vacío"};
+const toDataUrl=b=>new Promise((ok,ko)=>{const f=new FileReader();f.onload=()=>ok(f.result);f.onerror=ko;f.readAsDataURL(b)});
+function camSet(e){CE=e;$("#cimg").src=`img/deposito-${e}.jpg`;$$("#cam [data-e]").forEach(b=>b.classList.toggle("on",b.dataset.e==e));cam()}
+async function cam(){if(!$("#cam"))return;
+if(!CFG.N8N_CAMERA_WEBHOOK){$("#cst").textContent="· falta N8N_CAMERA_WEBHOOK en config.js";return}
+if(cBusy)return;cBusy=1;$("#cst").textContent="· analizando…";
+try{const img=await toDataUrl(await (await fetch($("#cimg").src)).blob()),c=new AbortController(),t=setTimeout(()=>c.abort(),90000);
+const r=await fetch(CFG.N8N_CAMERA_WEBHOOK,{method:"POST",headers:{"Content-Type":"application/json"},signal:c.signal,body:JSON.stringify({camara:"CAM-01",material:"Pino",imagen:img,escena:CE})});clearTimeout(t);
+const d=await r.json();if(!r.ok)throw new Error(d.error||"HTTP "+r.status);
+const h=new Date().toLocaleTimeString("es-AR");
+$("#cres").className="cres "+d.nivel;$("#cres").innerHTML=`<b>${NV[d.nivel]}</b> · ${d.porcentaje}% · ${esc(d.detalle)}`;
+CHI.unshift(`${h} · <b>${NV[d.nivel]}</b> ${d.porcentaje}%${d.escena?(d.escena==d.nivel?" · coincide con la escena":" · la escena era "+NV[d.escena]):""}${d.ia_ok===false?" · (IA no disponible)":""}`);CHI.length=Math.min(CHI.length,5);
+$("#chi").innerHTML=CHI.map(x=>`<li>${x}</li>`).join("");$("#cst").textContent="· última lectura "+h;
+if(d.alerta)toast("Alerta: el depósito se quedó sin madera.")}
+catch(e){$("#cst").textContent="· sin respuesta de la cámara ("+(e.name=="AbortError"?"tardó demasiado":e.message)+")"}finally{cBusy=0}}
+setInterval(()=>{const s=$("#s3");if(s&&!s.hidden)cam()},30000);
+setInterval(()=>{const c=$("#chr");if(c)c.textContent=new Date().toLocaleTimeString("es-AR")},1000);
+
 /* ---- Acceso del dueño (Supabase Auth). Sin Supabase configurado, la vista del dueño queda abierta (modo demo). ---- */
 const isOwner=async()=>{if(!sb)return true;const r=await sb.rpc("es_dueno");return r.data===true};
 async function login(){const e=$("#le").value.trim(),p=$("#lp").value,m=$("#lm");m.textContent="";
