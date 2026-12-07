@@ -187,30 +187,31 @@ body{background:linear-gradient(rgba(239,228,206,.94),rgba(239,228,206,.94)),url
 .lgr{display:flex;gap:8px;justify-content:flex-end}
 
 /* ---- Panel del dueño: paleta oscura y gris grafito (distinta de la tienda) ---- */
-body.dueno{--bg:#121416;--sf:#1B1E22;--ink:#E4E6E9;--mut:#9096A0;--line:#2F343A;--tint:#262A30;--eu:#8A96A6;--pino:#B4BDC9;--red:#E5604F;--top:#0B0C0E;background:var(--bg)}
-body.dueno .top{background:linear-gradient(90deg,#08090A,#16181B);border-bottom:3px solid #8A96A6;box-shadow:0 6px 18px -8px rgba(0,0,0,.8)}
-body.dueno .brand span,body.dueno .tab{color:#9AA1AB}
+body.dueno{--bg:#15171A;--sf:#1F2328;--ink:#ECEEF1;--mut:#A3AAB4;--line:#3A4049;--tint:#2A2F36;--eu:#D2A25E;--pino:#D2A25E;--red:#F07A68;--top:#0A0B0D;background:var(--bg)}
+body.dueno .top{background:linear-gradient(90deg,#08090A,#16181B);border-bottom:3px solid #D2A25E;box-shadow:0 6px 18px -8px rgba(0,0,0,.8)}
+body.dueno .brand span,body.dueno .tab{color:#A3AAB4}
 body.dueno .tab:hover,body.dueno .tab.on{color:#fff}
-body.dueno .tab.on{border-bottom-color:#B4BDC9}
-body.dueno .own{background:transparent;color:#E4E6E9;border:1.5px solid #5A626D}
-body.dueno .own:hover{background:#262A30}
+body.dueno .tab.on{border-bottom-color:#D2A25E}
+body.dueno .own{background:transparent;color:#ECEEF1;border:1.5px solid #7A6A48}
+body.dueno .own:hover{background:#2A2F36}
 body.dueno .box,body.dueno .note,body.dueno .kc{background:var(--sf);border-color:var(--line)}
 body.dueno .box{border:1px solid var(--line)}
-body.dueno .kc{border:0;border-top:4px solid #8A96A6;padding:12px 14px;border-radius:8px}
-body.dueno th{background:#2B2F35;color:#E4E6E9}
-body.dueno td{border-bottom-color:#2F343A}
-body.dueno input,body.dueno select{background:#14161A;color:#E4E6E9;border:1.5px solid #3A4048}
-body.dueno .go{background:#E4E6E9;color:#121416}
-body.dueno .eq{border-left-color:#8A96A6}
+body.dueno .kc{border:0;border-top:4px solid #D2A25E;padding:12px 14px;border-radius:8px}
+body.dueno th{background:#2A2F36;color:#ECEEF1}
+body.dueno td{border-bottom-color:#3A4049}
+body.dueno input,body.dueno select{background:#121417;color:#ECEEF1;border:1.5px solid #4A515C}
+body.dueno .go{background:#D2A25E;color:#15171A}
+body.dueno .eq{border-left-color:#D2A25E}
 body.dueno .bd.ok{background:#1F3A2E;color:#9FD5B5}
 body.dueno .bd.mid{background:#3A2F18;color:#E9C97E}
 body.dueno .bd.low{background:#3B2220;color:#F0A89E}
-body.dueno .bd.no{background:#2B2F35;color:#9096A0}
-body.dueno .mbar{background:#262A30;border-color:#3A4048}
+body.dueno .bd.no{background:#2A2F36;color:#A3AAB4}
+body.dueno .mbar{background:#2A2F36;border-color:#4A515C}
 body.dueno .mbar i.ok{background:#5E9C7A}
 body.dueno .mbar i.warn{background:#D9A21B}
 body.dueno .mbar i.crit{background:#E5604F}
 body.dueno .mal{background:#2A2418;color:#F1E2B8;border-left-color:#D9A21B}
 body.dueno .mal.critico{background:#2E1B19;color:#F4CFC9;border-left-color:#E5604F}
-body.dueno #fab{background:#E4E6E9;box-shadow:0 0 0 3px #8A96A6}
-body.dueno #cw{border:1px solid #3A4048}
+body.dueno #fab{background:#ECEEF1;box-shadow:0 0 0 3px #D2A25E}
+body.dueno #cw{border:1px solid #4A515C}
+body.dueno .brand::after{content:"DUEÑO";margin-left:8px;padding:1px 6px;border-radius:3px;background:#D2A25E;color:#15171A;font-size:10px;font-weight:800;letter-spacing:.06em;align-self:center}
