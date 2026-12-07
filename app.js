@@ -118,7 +118,7 @@ CHI.unshift(`${h} · <b>${NV[d.nivel]}</b> ${d.porcentaje}%${d.escena?(d.escena=
 $("#chi").innerHTML=CHI.map(x=>`<li>${x}</li>`).join("");$("#cst").textContent="· última lectura "+h;
 if(d.alerta)toast("Alerta: el depósito se quedó sin madera.")}
 catch(e){$("#cst").textContent="· sin respuesta de la cámara ("+(e.name=="AbortError"?"tardó demasiado":e.message)+")"}finally{cBusy=0}}
-setInterval(()=>{const s=$("#s3");if(s&&!s.hidden)cam()},30000);
+setInterval(()=>{const s=$("#s3");if(s&&!s.hidden)cam()},600000);
 setInterval(()=>{const c=$("#chr");if(c)c.textContent=new Date().toLocaleTimeString("es-AR")},1000);
 
 /* ---- Acceso del dueño (Supabase Auth). Sin Supabase configurado, la vista del dueño queda abierta (modo demo). ---- */

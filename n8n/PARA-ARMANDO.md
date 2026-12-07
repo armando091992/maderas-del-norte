@@ -24,10 +24,10 @@ Webhook /camara-deposito → Preparar (valida la imagen) ─┬─ Gemini (anali
 ## Cómo se comporta
 
 - Si la cámara ve el depósito vacío, abre la alerta `camara:CAM-01` (nivel `critico`). Con cualquier otra lectura la resuelve.
-- Telegram se manda solo cuando la alerta es **nueva**: no repite el mensaje cada 30 s mientras siga vacío.
+- Telegram se manda solo cuando la alerta es **nueva**: no repite el mensaje en cada lectura mientras siga vacío.
 - Si Gemini falla, responde `medio` (con `ia_ok: false`) y **no toca la base**.
 
 ## Para revisar
 
 - Con la clave publishable, `materiales` y `alertas` se leen vacías (¿cambió la RLS?). El panel "Madera en depósito" lee con esa clave, así que sin sesión no va a mostrar las alertas.
-- La capa gratis de Gemini tiene un límite diario. Con una imagen cada 30 s alcanza para la demo, pero no conviene dejar el panel abierto horas.
+- La capa gratis de Gemini tiene un límite diario. La web manda una imagen cada 10 min (o al tocar «Analizar ahora» o cambiar la escena), así que alcanza de sobra.
